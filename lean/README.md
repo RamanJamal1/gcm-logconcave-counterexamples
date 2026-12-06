@@ -11,6 +11,11 @@ lake build
 
 ## Order-16 witness
 
+`Certificates.Curvature` proves the exact global minimum
+`25777/235206314` of the second derivative of the negative log of the
+normalized witness. It proves strict log-concavity and the curvature bound
+`V'' > 1/10000`.
+
 `Certificates.WitnessData` uses Lean's `decide` to check the integer
 inequalities for both spatial and direct-heat calculations. Each check sums
 480 outward-rounded upper bounds, doubles their sum by symmetry, adds the
