@@ -75,20 +75,26 @@ private theorem hasDerivAt_periodic (a x : ℝ) :
     HasDerivAt (periodic a) (periodicSlope a x) x := by
   have h := (((Real.hasDerivAt_cos x).const_mul a).const_add 1).add
     ((((hasDerivAt_id x).const_mul 2).cos).const_mul (a ^ 4))
-  convert h using 1 <;> simp only [periodic, periodicSlope, id_eq] <;> ring
+  convert h using 1
+  simp only [periodic, periodicSlope, id_eq]
+  ring
 
 private theorem hasDerivAt_periodicSlope (a x : ℝ) :
     HasDerivAt (periodicSlope a) (periodicSecond a x) x := by
   have h := ((Real.hasDerivAt_sin x).const_mul (-a)).sub
     ((((hasDerivAt_id x).const_mul 2).sin).const_mul (2 * a ^ 4))
-  convert h using 1 <;> simp only [periodicSlope, periodicSecond, id_eq] <;> ring
+  convert h using 1
+  simp only [periodicSlope, periodicSecond, id_eq]
+  ring
 
 private theorem hasDerivAt_potential {a z : ℝ} (ha : 0 < a) (hhalf : a ≤ 1 / 2) (x : ℝ) :
     HasDerivAt (potential a z) (potentialSlope a x) x := by
   have hp : 0 < periodic a x := lt_of_lt_of_le (by norm_num) (periodic_ge ha hhalf x)
   have h := (((hasDerivAt_id x).pow 2).const_mul (4 * a)).sub
     ((hasDerivAt_periodic a x).log hp.ne')
-  convert h.add_const (Real.log z) using 1 <;> simp only [potential, potentialSlope, id_eq] <;> ring
+  convert h.add_const (Real.log z) using 1
+  simp only [potential, potentialSlope, id_eq]
+  ring
 
 private theorem hasDerivAt_potentialSlope {a : ℝ} (ha : 0 < a) (hhalf : a ≤ 1 / 2) (x : ℝ) :
     HasDerivAt (potentialSlope a) (curvature a x) x := by
