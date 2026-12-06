@@ -1,3 +1,4 @@
+import Certificates.SOS.Schur
 import Certificates.Sparse
 import Lean.Data.Json
 
@@ -59,22 +60,23 @@ abbrev Matrix := Array (Array ℚ)
 
 private def squareSymmetric (a : Matrix) : Bool :=
   a.size > 0 && a.all (fun row => row.size == a.size) &&
-    (List.range a.size).all (fun i => (List.range i).all (fun j => a[i]![j]! == a[j]![i]!))
+    (List.range a.size).all (fun i => (List.range i).all (fun j => (a[i]!)[j]! == (a[j]!)[i]!))
+
+/-- The square rational matrix presented to the recursive pivot checker. -/
+def matrixEntry (matrix : Matrix) (i j : Fin matrix.size) : ℚ :=
+  (matrix[i.val]!)[j.val]!
 
 /-- Positive pivots of the exact successive Schur complements. -/
-def positivePivots (matrix : Matrix) : Bool := Id.run do
-  let mut a := matrix
-  for k in [:a.size] do
-    let pivot := a[k]![k]!
-    if pivot ≤ 0 then return false
-    let pivotRow := a[k]!
-    for i in [k + 1:a.size] do
-      let factor := pivotRow[i]! / pivot
-      let mut row := a[i]!
-      for j in [i:a.size] do
-        row := row.set! j (row[j]! - factor * pivotRow[j]!)
-      a := a.set! i row
-  return true
+def positivePivots (matrix : Matrix) : Bool :=
+  Schur.checkPivots matrix.size (matrixEntry matrix)
+
+/-- If the exact pivot check accepts a symmetric matrix, its real quadratic
+form is strictly positive on every nonzero vector. -/
+theorem positivePivots_sound (matrix : Matrix) (h : positivePivots matrix = true)
+    (symm : ∀ i j, matrixEntry matrix i j = matrixEntry matrix j i)
+    (x : Fin matrix.size → ℝ) (hx : x ≠ 0) :
+    0 < Schur.quadratic (fun i j => (matrixEntry matrix i j : ℝ)) x :=
+  Schur.checkPivots_sound matrix.size (matrixEntry matrix) symm h x hx
 
 private def gramPolynomial (out : Polynomial) (basis : Array Monomial)
     (a : Matrix) (weighted : Bool) : Polynomial := Id.run do
@@ -82,7 +84,7 @@ private def gramPolynomial (out : Polynomial) (basis : Array Monomial)
   for i in [:basis.size] do
     for j in [i:basis.size] do
       let key := basis[i]! ++ basis[j]!
-      let coefficient := a[i]![j]! * (if i == j then 1 else 2)
+      let coefficient := (a[i]!)[j]! * (if i == j then 1 else 2)
       result := if weighted then addTerm result ((2 :: key).mergeSort) (-coefficient)
         else addTerm result (key.mergeSort) coefficient
   return result

@@ -36,7 +36,7 @@ pivot has a strictly positive lower endpoint. -/
 def positiveIntervalPivots (matrix : Matrix) : Bool := Id.run do
   let mut a := matrix.map (·.map enclose)
   for k in [:a.size] do
-    let pivot := a[k]![k]!
+    let pivot := (a[k]!)[k]!
     if pivot.lower ≤ 0 then return false
     let inv := reciprocal pivot
     let pivotRow := a[k]!
