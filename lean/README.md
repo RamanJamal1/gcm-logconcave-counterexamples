@@ -9,6 +9,21 @@ lake exe cache get
 lake build
 ```
 
+## Rational sum-of-squares certificates
+
+The modules under `Certificates.SOS` verify entropy-sign certificates at
+orders 6–11 and 13 and McKean certificates at orders 6–11. Each module
+reads the original archived JSON, derives the target from the signed
+heat recurrence, checks the integration-by-parts polynomials and rational
+identity, and verifies positive Gram pivots. The McKean modules also
+check the sharp subtraction `(m-1)! / 2 * (-u₂)^m`. Order 13 uses
+outward-rounded integer intervals for the Schur complements. The other
+orders use exact rational Schur complements.
+
+These are `native_decide` checks, which rely on Lean's native evaluator.
+The paper explains the analytic identification of the recurrence with
+entropy derivatives and justifies integration by parts for the densities.
+
 ## Order-16 witness
 
 `Certificates.Curvature` proves the exact global minimum
