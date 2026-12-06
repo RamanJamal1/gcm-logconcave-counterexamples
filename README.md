@@ -38,6 +38,11 @@ Read the paper for definitions, proofs, analytic error bounds, and limitations. 
 
 ## Reproduce the proofs on a CPU
 
+The [Lean 4 project](lean/README.md) checks the rational SOS and McKean
+certificates, the witness curvature and normalization, and additional
+algebraic and interval results. Its README describes the mathematical
+scope and the dependencies on existing analytic and Arb arguments.
+
 Run from the repository root (use `python` instead of `python3` on Windows). On Windows, clone with `git -c core.autocrlf=false clone ...` so certificate bytes match the hash manifest; `.gitattributes` also protects `certs/` and `checkpoints/`. First check that the data are the published bytes:
 
 ```bash
